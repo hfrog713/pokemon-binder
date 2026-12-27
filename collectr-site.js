@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),money=v=>Number(v||0).toLocaleString("en-US",{style:"currency",currency:"USD"}),n=v=>Number(v||0).toLocaleString("en-US"),pct=(a,b)=>b?(100*a/b).toFixed(1)+"%":"—";
 let d,byId,faces,mode=location.pathname.endsWith("sets.html")?"sets":location.pathname.endsWith("values.html")?"values":"binder";
 function art(x){return x?.image?'<img class="art" loading="lazy" alt="'+esc(x.name)+'" src="'+esc(x.image)+'">':'<div class="placeholder">'+(x?"Artwork unavailable":"Empty slot")+'</div>'}
-document.addEventListener("error",e=>{if(e.target.matches?.("img.art")){let p=document.createElement("div");p.className="placeholder";p.textContent="Artwork unavailable";e.target.replaceWith(p)}},true);
+document.addEventListener("error",e=>{if(e.target.matches?.("img.art")){if(/zinnia/i.test(e.target.alt)&&!e.target.dataset.retried){e.target.dataset.retried="1";e.target.src="https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_140_R_EN_LG.png";return}let p=document.createElement("div");p.className="placeholder";p.textContent="Artwork unavailable";e.target.replaceWith(p)}},true);
 function table(h,rows){return '<div class="tablewrap"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}
 function invRows(items){return items.map(x=>[x.name,x.set,x.number,x.finish,x.grade,x.condition,x.qty,money(x.price),money(x.value)])}
 function invTable(items){return table(["Card / product","Set","No.","Finish","Grade","Condition","Qty","Unit","Total"],invRows(items))}
